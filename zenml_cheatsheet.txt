@@ -1,0 +1,9 @@
+pip install zenml[server]
+
+zenml init
+
+zenml integration install mlflow -y
+
+zenml experiment-tracker register house_price_prediction_mlflow_tracker --flavor=mlflow
+
+zenml stack register house_price_prediction_mlflow_stack -a default -o default -d mlflow -e house_price_prediction_mlflow_tracker --set
